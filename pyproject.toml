@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cpq-engine"
+version = "0.1.0"
+description = "Configure-price-quote engine: constraint rules with explanations, price waterfall, approvals, amendments"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Jack Mbuyi" }]
+dependencies = ["pydantic>=2.6", "fastapi>=0.110"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "hypothesis>=6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cpq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
